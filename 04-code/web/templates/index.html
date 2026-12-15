@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  Pike Quote Builder: the one page of the app (layer 1, "the screen", in the technical architecture).
+  Frame 1 is the designer workspace; Frame 2 is the customer quote that prints.
+  This page has no rules or prices. static/app.js fills it from the REST API (/api/v1/...).
+  Served by web/main.py at "/".
+-->
+<html lang="en">
+<head>
+  <link rel="icon" href="data:,">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pike Quote Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}?v={{ version }}">
+</head>
+<body>
+<!-- Frame 1: designer workspace. Holds no rules or prices: everything comes from /api/v1 (FR-54). -->
+<div class="workspace">
+  <header class="topbar">
+    <div class="brand">
+      <div class="wordmark">PIKE TEXTILES</div>
+      <div class="tagline">Quote Builder · Upholstery sample books</div>
+    </div>
+    <div class="versions" id="versions" aria-label="Data versions in use (FR-58)"></div>
+    <button type="button" class="btn-outline-terracotta" id="reset">Reset / New quote</button>
+  </header>
+
+  <main class="body">
+    <form class="left" id="order-form" autocomplete="off" novalidate>
+      <section class="card">
+        <h2><span class="step">1</span>Customer and job details</h2>
+        <div class="grid3">
+          <label>Customer name *<input name="customer.name" required maxlength="100" autocomplete="name" placeholder="Full name"></label>
+          <label>Company<input name="customer.company" maxlength="100" autocomplete="organization" placeholder="Company name"></label>
+          <label>Email<input name="customer.email" type="email" maxlength="254" autocomplete="email" placeholder="name@company.co.uk"></label>
+          <label>Phone<input name="customer.phone" type="tel" maxlength="20" autocomplete="tel" placeholder="01234 567890"></label>
+          <label>Customer reference<input name="customer.customer_ref" maxlength="50" placeholder="Customer's own reference"></label>
+          <label>Job reference<input name="customer.job_ref" maxlength="50" placeholder="Pike job number"></label>
+        </div>
+        <p class="hint">* Required. Contact details are checked only if entered.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">2</span>Sample book specification</h2>
+        <div class="field-label">Swatch size</div>
+        <div class="size-options" id="sizes"></div>
+        <div class="field-label">Cover type</div>
+        <div class="segmented" id="covers"></div>
+        <div class="grid4">
+          <label>Identical books<input name="books" type="number" min="1" step="1" placeholder="e.g. 10"></label>
+          <label>Destination<select name="destination" id="destination"></select></label>
+          <label>Shipping service<select name="service" id="service"></select></label>
+          <label>Required delivery date<input name="required_date" type="date"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">3</span>Upholstery materials and swatches<span class="pill" id="material-count"></span></h2>
+        <div id="lines"></div>
+        <button type="button" class="btn-dashed" id="add-line">+ Add material line</button>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">4</span>Additional requirements</h2>
+        <textarea name="notes" id="notes" rows="3" placeholder="For example: customer logo on the spine, deliver to goods-in at the rear entrance."></textarea>
+        <div class="notes-footer">
+          <label class="toggle"><input type="checkbox" name="manual_review"><span class="track"></span>Requires manual review</label>
+          <span class="counter" id="notes-count">0 / 500</span>
+        </div>
+        <p class="hint">Notes appear on the customer quote. Anything that cannot be costed automatically is flagged for manual review.</p>
+      </section>
+    </form>
+
+    <aside class="right">
+      <section class="card">
+        <h2 class="panel">Book capacity</h2>
+        <div class="slots-headline"><span class="big" id="slots-used">0.0</span><span id="slots-cap">/ 0 slots used</span><span class="pill" id="slots-pill"></span></div>
+        <div class="meter" id="meter" role="img" aria-label="Slot meter"></div>
+        <div class="legend" id="legend"></div>
+        <div class="stats">
+          <div><b id="stat-remaining">0</b><span>slots remaining</span></div>
+          <div><b id="stat-per-book">0</b><span>distinct swatches per book</span></div>
+          <div><b id="stat-total">0</b><span>swatches across all books</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="panel">Rule checks</h2>
+        <div id="rules" class="rules"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="panel">Quote summary</h2>
+        <div id="stale" class="banner stale" hidden><span class="badge">OUT OF DATE</span><div><b>Order changed after calculation</b><span>Recalculate before printing. The customer quote is locked until then.</span></div></div>
+        <button type="button" class="btn-primary" id="calculate">Calculate quote</button>
+        <div id="quote-area" hidden>
+          <div class="headline">
+            <div class="label">Proposed total (excl. VAT)</div>
+            <div class="total" id="q-total"></div>
+            <div class="perbook"><b id="q-perbook"></b> per book · <span id="q-books"></span></div>
+          </div>
+          <dl class="meta">
+            <div><dt>Quote ID</dt><dd id="q-id"></dd></div>
+            <div><dt>Issued</dt><dd id="q-issued"></dd></div>
+            <div><dt>Valid until</dt><dd id="q-valid"></dd></div>
+          </dl>
+          <div class="delivery" id="q-delivery"></div>
+          <!-- FR-44: on-screen costs, closed by default; the arrow shows or hides them. -->
+          <details class="accordion" id="costs-toggle">
+            <summary>Internal costing breakdown</summary>
+            <table class="costs" id="q-costs"></table>
+          </details>
+          <button type="button" class="btn-secondary" id="preview">Preview and export PDF</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<!-- Frame 2: customer quote or internal costing sheet (FR-49). Shown as a preview; the only thing printed. -->
+<div class="preview-backdrop" id="preview-backdrop" hidden>
+  <div class="preview-bar">
+    <!-- FR-49: choose which copy to export. -->
+    <div class="copy-switch" role="group" aria-label="Choose the copy">
+      <button type="button" id="copy-customer">Customer quote PDF</button>
+      <button type="button" id="copy-internal">Designer / internal PDF</button>
+    </div>
+    <button type="button" class="btn-primary small" id="print">Print or save as PDF</button>
+    <button type="button" class="btn-secondary small" id="close-preview">Close</button>
+  </div>
+  <article class="a4" id="customer-quote"></article>
+</div>
+
+<script src="{{ url_for('static', path='app.js') }}?v={{ version }}"></script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+{
+  "dataset": "catalogue",
+  "version": "v1.2",
+  "effective_date": "2026-12-13",
+  "note": "Prototype values. Colours are screen indicators only, not colour-accurate matches.",
+  "materials": [
+    {
+      "id": "plain_weave",
+      "name": "Plain weave",
+      "handling_class": "standard",
+      "gsm": 280,
+      "active": true,
+      "colours": [
+        {
+          "code": "PLW-01",
+          "name": "Oatmeal",
+          "hex": "#D8CBB3"
+        },
+        {
+          "code": "PLW-02",
+          "name": "Stone",
+          "hex": "#A39E93"
+        },
+        {
+          "code": "PLW-03",
+          "name": "Charcoal",
+          "hex": "#3F4245"
+        },
+        {
+          "code": "PLW-04",
+          "name": "Rust",
+          "hex": "#A0522D"
+        },
+        {
+          "code": "PLW-05",
+          "name": "Duck egg",
+          "hex": "#9FC1C0"
+        },
+        {
+          "code": "PLW-06",
+          "name": "Mustard",
+          "hex": "#C9A227"
+        }
+      ]
+    },
+    {
+      "id": "linen_blend",
+      "name": "Linen blend",
+      "handling_class": "frays_easily",
+      "gsm": 310,
+      "active": true,
+      "colours": [
+        {
+          "code": "LIN-01",
+          "name": "Natural",
+          "hex": "#D9CDB8"
+        },
+        {
+          "code": "LIN-02",
+          "name": "Flax",
+          "hex": "#C2AE88"
+        },
+        {
+          "code": "LIN-03",
+          "name": "Chalk",
+          "hex": "#EEE9DF"
+        },
+        {
+          "code": "LIN-04",
+          "name": "Sage",
+          "hex": "#9AAE95"
+        },
+        {
+          "code": "LIN-05",
+          "name": "Indigo",
+          "hex": "#3B4A6B"
+        },
+        {
+          "code": "LIN-06",
+          "name": "Clay",
+          "hex": "#B4785B"
+        }
+      ]
+    },
+    {
+      "id": "boucle",
+      "name": "Bouclé",
+      "handling_class": "frays_easily",
+      "gsm": 420,
+      "active": true,
+      "colours": [
+        {
+          "code": "BOU-01",
+          "name": "Cream",
+          "hex": "#EFE8DA"
+        },
+        {
+          "code": "BOU-02",
+          "name": "Oat",
+          "hex": "#D7C9AE"
+        },
+        {
+          "code": "BOU-03",
+          "name": "Pebble",
+          "hex": "#A79E92"
+        },
+        {
+          "code": "BOU-04",
+          "name": "Caramel",
+          "hex": "#B9814A"
+        },
+        {
+          "code": "BOU-05",
+          "name": "Moss",
+          "hex": "#6E7A4E"
+        },
+        {
+          "code": "BOU-06",
+          "name": "Graphite",
+          "hex": "#4A4A4A"
+        }
+      ]
+    },
+    {
+      "id": "jacquard",
+      "name": "Jacquard",
+      "handling_class": "frays_easily",
+      "gsm": 380,
+      "active": true,
+      "colours": [
+        {
+          "code": "JAC-01",
+          "name": "Heritage red",
+          "hex": "#8C2F2B"
+        },
+        {
+          "code": "JAC-02",
+          "name": "Gold damask",
+          "hex": "#B8963E"
+        },
+        {
+          "code": "JAC-03",
+          "name": "Navy trellis",
+          "hex": "#24345A"
+        },
+        {
+          "code": "JAC-04",
+          "name": "Sage floral",
+          "hex": "#7E9A80"
+        },
+        {
+          "code": "JAC-05",
+          "name": "Ivory weave",
+          "hex": "#E6DECB"
+        },
+        {
+          "code": "JAC-06",
+          "name": "Plum leaf",
+          "hex": "#5C3550"
+        }
+      ]
+    },
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "handling_class": "thick_heavy",
+      "gsm": 460,
+      "active": true,
+      "colours": [
+        {
+          "code": "VEL-01",
+          "name": "Navy",
+          "hex": "#1B365D"
+        },
+        {
+          "code": "VEL-02",
+          "name": "Slate",
+          "hex": "#4A5568"
+        },
+        {
+          "code": "VEL-03",
+          "name": "Emerald",
+          "hex": "#2D5A4C"
+        },
+        {
+          "code": "VEL-04",
+          "name": "Burgundy",
+          "hex": "#8B2635"
+        },
+        {
+          "code": "VEL-05",
+          "name": "Ochre",
+          "hex": "#C08A2E"
+        },
+        {
+          "code": "VEL-06",
+          "name": "Teal",
+          "hex": "#1F5F63"
+        },
+        {
+          "code": "VEL-07",
+          "name": "Blush",
+          "hex": "#D8A7A0"
+        },
+        {
+          "code": "VEL-08",
+          "name": "Charcoal",
+          "hex": "#36393D"
+        },
+        {
+          "code": "VEL-09",
+          "name": "Mustard",
+          "hex": "#C9A227"
+        },
+        {
+          "code": "VEL-10",
+          "name": "Plum",
+          "hex": "#5B2C4F"
+        },
+        {
+          "code": "VEL-11",
+          "name": "Sage",
+          "hex": "#8BA58C"
+        },
+        {
+          "code": "VEL-12",
+          "name": "Ivory",
+          "hex": "#EDE6D6"
+        },
+        {
+          "code": "VEL-13",
+          "name": "Rust",
+          "hex": "#A44A2A"
+        },
+        {
+          "code": "VEL-14",
+          "name": "Petrol",
+          "hex": "#1D4E5F"
+        },
+        {
+          "code": "VEL-15",
+          "name": "Mocha",
+          "hex": "#6F4E3C"
+        },
+        {
+          "code": "VEL-16",
+          "name": "Dove",
+          "hex": "#B9B5AE"
+        },
+        {
+          "code": "VEL-17",
+          "name": "Forest",
+          "hex": "#254635"
+        },
+        {
+          "code": "VEL-18",
+          "name": "Cobalt",
+          "hex": "#2A4D9B"
+        },
+        {
+          "code": "VEL-19",
+          "name": "Coral",
+          "hex": "#D9695F"
+        },
+        {
+          "code": "VEL-20",
+          "name": "Ink",
+          "hex": "#1C2230"
+        }
+      ]
+    },
+    {
+      "id": "wool_blend",
+      "name": "Wool blend",
+      "handling_class": "thick_heavy",
+      "gsm": 480,
+      "active": true,
+      "colours": [
+        {
+          "code": "WOB-01",
+          "name": "Heather grey",
+          "hex": "#8E8C88"
+        },
+        {
+          "code": "WOB-02",
+          "name": "Camel",
+          "hex": "#B08A5B"
+        },
+        {
+          "code": "WOB-03",
+          "name": "Bottle",
+          "hex": "#234235"
+        },
+        {
+          "code": "WOB-04",
+          "name": "Navy",
+          "hex": "#22304A"
+        },
+        {
+          "code": "WOB-05",
+          "name": "Berry",
+          "hex": "#7A2E45"
+        },
+        {
+          "code": "WOB-06",
+          "name": "Oat",
+          "hex": "#CFC2A8"
+        }
+      ]
+    },
+    {
+      "id": "leather",
+      "name": "Leather",
+      "handling_class": "thick_heavy",
+      "gsm": 850,
+      "active": true,
+      "colours": [
+        {
+          "code": "LEA-01",
+          "name": "Tan",
+          "hex": "#A0673C"
+        },
+        {
+          "code": "LEA-02",
+          "name": "Chestnut",
+          "hex": "#6B3A22"
+        },
+        {
+          "code": "LEA-03",
+          "name": "Oxblood",
+          "hex": "#5A1F1E"
+        },
+        {
+          "code": "LEA-04",
+          "name": "Black",
+          "hex": "#1A1A1A"
+        },
+        {
+          "code": "LEA-05",
+          "name": "Cognac",
+          "hex": "#9A4E1C"
+        },
+        {
+          "code": "LEA-06",
+          "name": "Stone",
+          "hex": "#B7AA94"
+        },
+        {
+          "code": "LEA-07",
+          "name": "Navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "code": "LEA-08",
+          "name": "Forest",
+          "hex": "#2F4A3A"
+        },
+        {
+          "code": "LEA-09",
+          "name": "Taupe",
+          "hex": "#8B7D6B"
+        },
+        {
+          "code": "LEA-10",
+          "name": "Saddle",
+          "hex": "#8B5A2B"
+        },
+        {
+          "code": "LEA-11",
+          "name": "Cream",
+          "hex": "#E8DCC4"
+        },
+        {
+          "code": "LEA-12",
+          "name": "Slate",
+          "hex": "#4B5563"
+        },
+        {
+          "code": "LEA-13",
+          "name": "Mahogany",
+          "hex": "#4E2319"
+        },
+        {
+          "code": "LEA-14",
+          "name": "Sand",
+          "hex": "#C8B08A"
+        }
+      ]
+    },
+    {
+      "id": "chenille",
+      "name": "Chenille",
+      "handling_class": "frays_easily",
+      "gsm": 390,
+      "active": true,
+      "colours": [
+        {
+          "code": "CHE-01",
+          "name": "Silver",
+          "hex": "#B8B8B4"
+        },
+        {
+          "code": "CHE-02",
+          "name": "Blush",
+          "hex": "#D9AFA6"
+        },
+        {
+          "code": "CHE-03",
+          "name": "Teal",
+          "hex": "#2C6466"
+        },
+        {
+          "code": "CHE-04",
+          "name": "Gold",
+          "hex": "#B99547"
+        },
+        {
+          "code": "CHE-05",
+          "name": "Dove",
+          "hex": "#CFCAC2"
+        },
+        {
+          "code": "CHE-06",
+          "name": "Aubergine",
+          "hex": "#4A2A40"
+        }
+      ]
+    },
+    {
+      "id": "faux_leather",
+      "name": "Faux leather",
+      "handling_class": "coated",
+      "gsm": 520,
+      "active": true,
+      "colours": [
+        {
+          "code": "FAU-01",
+          "name": "Black",
+          "hex": "#1F1F1F"
+        },
+        {
+          "code": "FAU-02",
+          "name": "Tan",
+          "hex": "#A26A3F"
+        },
+        {
+          "code": "FAU-03",
+          "name": "Cream",
+          "hex": "#E5DACA"
+        },
+        {
+          "code": "FAU-04",
+          "name": "Grey",
+          "hex": "#6B6B6B"
+        },
+        {
+          "code": "FAU-05",
+          "name": "Chocolate",
+          "hex": "#4B3022"
+        },
+        {
+          "code": "FAU-06",
+          "name": "Burgundy",
+          "hex": "#6E2230"
+        }
+      ]
+    },
+    {
+      "id": "coated_performance",
+      "name": "Coated / performance",
+      "handling_class": "coated",
+      "gsm": 340,
+      "active": true,
+      "colours": [
+        {
+          "code": "COA-01",
+          "name": "Stone",
+          "hex": "#BDB3A2"
+        },
+        {
+          "code": "COA-02",
+          "name": "Navy",
+          "hex": "#23314D"
+        },
+        {
+          "code": "COA-03",
+          "name": "Sage",
+          "hex": "#8FA593"
+        },
+        {
+          "code": "COA-04",
+          "name": "Charcoal",
+          "hex": "#3B3E42"
+        },
+        {
+          "code": "COA-05",
+          "name": "Terracotta",
+          "hex": "#B5603B"
+        },
+        {
+          "code": "COA-06",
+          "name": "Ivory",
+          "hex": "#ECE6DA"
+        }
+      ]
+    }
+  ]
+}

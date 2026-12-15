@@ -1,0 +1,20 @@
+# Things that should not go on GitHub.
+# They stay on this computer; git just ignores them.
+
+# Python virtual environment and caches (made again automatically)
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Mac and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Earlier drafts, kept on this computer for the record only
+Old/
+old/
+_to_delete/
+Old requirements/

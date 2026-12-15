@@ -1,0 +1,36 @@
+# CI/CD pipeline (GitHub Actions). Runs on every push and pull request.
+# Step 1: run the tests. Step 2: build the container image and check it starts.
+# Deploying to staging and production is a later step (see the target production design).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install libraries
+        run: pip install -r requirements.txt
+      - name: Run the tests (a failure stops the pipeline)
+        run: python -m pytest
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the container image, tagged with the git version
+        run: docker build -t pike-quote:${{ github.sha }} .
+      - name: Start the container and check the quote screen answers
+        run: |
+          docker run -d -p 8001:8001 --name smoke pike-quote:${{ github.sha }}
+          for i in $(seq 1 15); do curl -fs http://localhost:8001/health > /dev/null && exit 0; sleep 2; done
+          docker logs smoke
+          exit 1

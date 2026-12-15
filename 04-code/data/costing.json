@@ -1,0 +1,205 @@
+{
+  "dataset": "costing",
+  "version": "v1.2",
+  "effective_date": "2026-12-13",
+  "currency": "GBP",
+  "material_prices_per_m2": {
+    "plain_weave": 18.0,
+    "linen_blend": 24.0,
+    "boucle": 32.0,
+    "jacquard": 29.0,
+    "velvet": 34.0,
+    "wool_blend": 36.0,
+    "leather": 65.0,
+    "chenille": 27.0,
+    "faux_leather": 25.0,
+    "coated_performance": 22.0
+  },
+  "waste_allowance": {
+    "standard": 0.1,
+    "coated": 0.08,
+    "thick_heavy": 0.12,
+    "stretchy": 0.15,
+    "frays_easily": 0.15
+  },
+  "hourly_rates": {
+    "note": "Burdened rates: workshop overheads are already included (FR-63).",
+    "worker": 24.0,
+    "machine": 30.0
+  },
+  "cutting": {
+    "setup_minutes_per_material_line": 10,
+    "minutes_per_swatch": 0.2,
+    "handling_multipliers": {
+      "standard": 1.0,
+      "frays_easily": 1.1,
+      "coated": 1.2,
+      "thick_heavy": 1.3,
+      "stretchy": 1.4
+    }
+  },
+  "edge_finishing": {
+    "straight_cut": {
+      "minutes_per_swatch": 0.15,
+      "uses": [
+        "machine"
+      ]
+    },
+    "pinked": {
+      "minutes_per_swatch": 0.2,
+      "uses": [
+        "machine"
+      ]
+    },
+    "sealed": {
+      "minutes_per_swatch": 0.3,
+      "uses": [
+        "machine"
+      ]
+    },
+    "overlocked": {
+      "minutes_per_swatch": 0.5,
+      "uses": [
+        "worker",
+        "machine"
+      ]
+    }
+  },
+  "assembly": {
+    "base_minutes_per_book": 3.0,
+    "minutes_per_swatch": 0.4
+  },
+  "covers": {
+    "plain_board": {
+      "label": "Plain board",
+      "cost_per_book": 1.5,
+      "tooling_cost": 0.0
+    },
+    "printed": {
+      "label": "Printed",
+      "cost_per_book": 2.5,
+      "tooling_cost": 20.0
+    },
+    "foil_blocked": {
+      "label": "Foil blocked",
+      "cost_per_book": 3.5,
+      "tooling_cost": 35.0
+    }
+  },
+  "quality_check": {
+    "minutes_per_book": 1.5
+  },
+  "complexity": {
+    "base": 1.0,
+    "maximum": 1.5,
+    "factors": [
+      {
+        "label": "More than 3 distinct materials in the book",
+        "measure": "distinct_materials",
+        "over": 3,
+        "add": 0.15
+      },
+      {
+        "label": "More than 15 total swatches per book",
+        "measure": "swatches_per_book",
+        "over": 15,
+        "add": 0.15
+      },
+      {
+        "label": "More than 2 distinct handling classifications",
+        "measure": "handling_classes",
+        "over": 2,
+        "add": 0.2
+      }
+    ]
+  },
+  "volume_efficiency": {
+    "applies_to": [
+      "assembly",
+      "quality_check"
+    ],
+    "tiers": [
+      {
+        "min_books": 25,
+        "max_books": 99,
+        "reduction": 0.05
+      },
+      {
+        "min_books": 100,
+        "max_books": null,
+        "reduction": 0.1
+      }
+    ]
+  },
+  "rush": {
+    "surcharge": 0.2,
+    "applies_to": [
+      "cutting",
+      "edge_finishing",
+      "assembly",
+      "quality_check"
+    ]
+  },
+  "parcel": {
+    "cover_weight_g": 180,
+    "mounting_card_g_per_swatch": 8,
+    "packaging_g_per_parcel": 150
+  },
+  "destinations": {
+    "uk": {
+      "label": "UK",
+      "services": [
+        "uk_standard",
+        "uk_express"
+      ]
+    },
+    "europe": {
+      "label": "Europe",
+      "services": [
+        "europe_international"
+      ]
+    },
+    "non_eu": {
+      "label": "Non-EU",
+      "services": [
+        "non_eu_international"
+      ]
+    }
+  },
+  "shipping_services": {
+    "uk_standard": {
+      "label": "UK Standard",
+      "max_parcel_kg": 2,
+      "transit_working_days": 3,
+      "rate_per_parcel": 4.95,
+      "customs_fee": 0.0
+    },
+    "uk_express": {
+      "label": "UK Express",
+      "max_parcel_kg": 10,
+      "transit_working_days": 1,
+      "rate_per_parcel": 16.85,
+      "customs_fee": 0.0
+    },
+    "europe_international": {
+      "label": "International (Europe)",
+      "max_parcel_kg": 10,
+      "transit_working_days": 4,
+      "rate_per_parcel": 47.95,
+      "customs_fee": 12.5
+    },
+    "non_eu_international": {
+      "label": "International (Non-EU)",
+      "max_parcel_kg": 10,
+      "transit_working_days": 6,
+      "rate_per_parcel": 65.95,
+      "customs_fee": 25.0
+    }
+  },
+  "margin": {
+    "default_gross_margin": 0.35
+  },
+  "quote": {
+    "valid_days": 30
+  }
+}

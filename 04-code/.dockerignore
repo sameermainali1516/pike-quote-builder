@@ -1,0 +1,10 @@
+# Files left out of the container image: tests, CI files, caches and docs are not needed to run the app.
+tests
+ci
+.github
+__pycache__
+*.pyc
+.pytest_cache
+.DS_Store
+README.md
+.venv

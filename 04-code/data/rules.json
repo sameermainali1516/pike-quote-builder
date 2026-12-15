@@ -1,0 +1,118 @@
+{
+  "dataset": "rules",
+  "version": "v1.2",
+  "effective_date": "2026-12-13",
+  "handling_classes": {
+    "standard": "Standard",
+    "frays_easily": "Frays easily",
+    "stretchy": "Stretchy",
+    "coated": "Coated",
+    "thick_heavy": "Thick/heavy"
+  },
+  "swatch_sizes": {
+    "small": {
+      "label": "Small",
+      "width_cm": 10,
+      "height_cm": 10,
+      "capacity_slots": 48
+    },
+    "medium": {
+      "label": "Medium",
+      "width_cm": 15,
+      "height_cm": 15,
+      "capacity_slots": 30
+    },
+    "large": {
+      "label": "Large",
+      "width_cm": 20,
+      "height_cm": 25,
+      "capacity_slots": 20
+    }
+  },
+  "slot_weights": {
+    "standard": 1.0,
+    "frays_easily": 1.0,
+    "stretchy": 1.0,
+    "coated": 1.5,
+    "thick_heavy": 1.5
+  },
+  "edge_treatments": {
+    "straight_cut": "Straight cut",
+    "pinked": "Pinked",
+    "overlocked": "Overlocked",
+    "sealed": "Sealed"
+  },
+  "edge_compatibility": {
+    "standard": [
+      "straight_cut",
+      "pinked",
+      "overlocked",
+      "sealed"
+    ],
+    "frays_easily": [
+      "overlocked",
+      "sealed"
+    ],
+    "stretchy": [
+      "overlocked"
+    ],
+    "coated": [
+      "straight_cut",
+      "sealed"
+    ],
+    "thick_heavy": [
+      "straight_cut",
+      "pinked",
+      "overlocked"
+    ]
+  },
+  "material_edge_exclusions": {
+    "leather": [
+      "overlocked"
+    ],
+    "faux_leather": [
+      "overlocked"
+    ]
+  },
+  "max_materials_per_book": 6,
+  "order_limits": {
+    "min_books": 1,
+    "max_books": 500
+  },
+  "notes_max_characters": 500,
+  "lead_time": {
+    "base_production_days": 10,
+    "minimum_production_days": 5,
+    "cover_preparation_days": {
+      "plain_board": 0,
+      "printed": 2,
+      "foil_blocked": 4
+    }
+  },
+  "working_calendar": {
+    "non_working_weekdays": [
+      "Saturday",
+      "Sunday"
+    ],
+    "public_holidays": [
+      "2026-12-25",
+      "2026-12-28",
+      "2027-01-01",
+      "2027-03-26",
+      "2027-03-29",
+      "2027-05-03",
+      "2027-05-31",
+      "2027-08-30",
+      "2027-12-27",
+      "2027-12-28"
+    ]
+  },
+  "minimum_economic_cover_quantity": {
+    "printed": 10,
+    "foil_blocked": 10
+  },
+  "customs_required_destinations": [
+    "europe",
+    "non_eu"
+  ]
+}
