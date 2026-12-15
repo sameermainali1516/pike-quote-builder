@@ -5,7 +5,7 @@ The tool works out what it costs to make, adds a margin and shipping, and shows 
 
 ## Live demo
 
-**https://YOUR-APP-NAME.onrender.com** (API documentation at `/docs`)
+**https://pike-quote-builder.onrender.com** (API documentation at `/docs`)
 
 This runs on Render's free plan. If nobody has used it for 15 minutes it goes to sleep,
 so the first visit can take about 1 minute to load. After that it is fast.
