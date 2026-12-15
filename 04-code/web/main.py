@@ -12,7 +12,7 @@ REST endpoints (version 1):
     GET  /health              liveness check for the load balancer    200
 
 Run from the 04-code folder:   python -m web.main
-                          or:   uvicorn web.main:app --port 8000
+                          or:   uvicorn web.main:app --port 8001
 API documentation is generated at /docs.
 """
 
@@ -109,4 +109,4 @@ app = create_app()
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("web.main:app", host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))
+    uvicorn.run("web.main:app", host="0.0.0.0", port=int(os.environ.get("PORT", "8001")))

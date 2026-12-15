@@ -37,7 +37,7 @@ The catalogue, rules and prices live in three JSON data files. Changing a price 
 cd 04-code
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m web.main                # then open http://localhost:8000 (API docs at /docs)
+python -m web.main                # then open http://localhost:8001 (API docs at /docs)
 python -m pytest                  # 10 passed
 ```
 
