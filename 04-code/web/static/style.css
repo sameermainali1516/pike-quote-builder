@@ -214,6 +214,26 @@ textarea { resize: vertical; min-height: 88px; }
   .grid4, .line-top { grid-template-columns: 1fr 1fr; }
 }
 
+/* Phones and small tablets (screen only, so the printed A4 copy is unchanged) */
+@media screen and (max-width: 720px) {
+  .topbar { flex-wrap: wrap; gap: 10px 16px; padding: 14px 16px; }
+  .versions { margin-left: 0; order: 3; width: 100%; flex-wrap: wrap; }
+  #reset { margin-left: auto; padding: 8px 12px; }
+  .body { padding: 16px 12px 32px; gap: 16px; }
+  .card, .right .card { padding: 18px 16px 20px; }
+  .grid3, .grid4, .line-top, .size-options, .segmented { grid-template-columns: 1fr; }
+  .stats, .delivery { grid-template-columns: 1fr 1fr; }
+  .line { padding: 14px 12px; }
+  .chip { flex: 1 1 calc(50% - 10px); min-width: 0; }
+  input:not([type=checkbox]), select, textarea { font-size: 16px; min-height: 44px; }  /* 16px stops iPhone zooming into fields */
+  .btn-primary, .btn-secondary, .btn-dashed, .size-card, .segmented button { min-height: 44px; }
+  .accordion { overflow-x: auto; }
+  .preview-bar { flex-wrap: wrap; padding: 10px; }
+  .a4 { zoom: 0.8; margin-top: 12px; }
+}
+@media screen and (max-width: 640px) { .a4 { zoom: 0.55; } }
+@media screen and (max-width: 440px) { .a4 { zoom: 0.44; } }
+
 /* FR-49: print only the chosen copy. The workspace never prints. */
 @media print {
   @page { size: A4; margin: 0; }
